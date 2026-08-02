@@ -8,7 +8,7 @@ import (
 )
 
 type Downloader interface {
-	Download(url, outputDir string, progress func(pct float64)) (title string, sizeMB float64, err error)
+	Download(fl, outputDir string, progress func(pct float64)) (title string, sizeMB float64, err error)
 }
 
 type YtDlp struct {
@@ -39,11 +39,11 @@ func (d YtDlp) Download(url, outputDir string, progress func(pct float64)) (titl
 	if err != nil {
 		return "", 0, fmt.Errorf("stderr pipe: %w", err)
 	}
-//dasd
+
 	err = cmd.Start()
 
 	if err != nil {
-		return "", 0, fmt.Errorf("ytdlp not found -- install int first: %w", err)
+		return "", 0, fmt.Errorf("v: %w", err)
 	}
 
 	var allLines []string

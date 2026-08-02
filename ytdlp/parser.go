@@ -7,22 +7,9 @@ import (
 )
 
 var (
-
-	// [download]  45.2% of   12.34MiB at    1.23MiB/s
 	progressRe = regexp.MustCompile(`\[download\]\s+([\d.]+)%\s+of\s+([\d.]+)(\w+)`)
-
-	// Destination: filename.mp4
-
 	destRe = regexp.MustCompile(`Destination: (.+)`)
-
-	// [youtube] Extracting URL: ...
-
-	// [youtube] abc: Downloading webpage
-
 	titleRe = regexp.MustCompile(`\[info\] (.+): Downloading`)
-
-	// ERROR: ...
-
 	errorRe = regexp.MustCompile(`ERROR: (.+)`)
 )
 
