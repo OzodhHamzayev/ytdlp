@@ -39,7 +39,7 @@ func (d YtDlp) Download(url, outputDir string, progress func(pct float64)) (titl
 	if err != nil {
 		return "", 0, fmt.Errorf("stderr pipe: %w", err)
 	}
-
+//dasd
 	err = cmd.Start()
 
 	if err != nil {
