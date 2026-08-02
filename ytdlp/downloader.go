@@ -48,6 +48,7 @@ func (d YtDlp) Download(url, outputDir string, progress func(pct float64)) (titl
 
 	var allLines []string
 	var lastSize float64
+	var totalSize float64
 
 	scanner := bufio.NewScanner(stdout)
 
@@ -67,7 +68,13 @@ func (d YtDlp) Download(url, outputDir string, progress func(pct float64)) (titl
 		if ok {
 			lastSize = size
 		}
-	}
+		if strings.Contains(line, "Destination:") {
+			totalSize += lastSize
+			lastSize = 0 
+		}
+	}		
+	totalSize += lastSize
+	
 
 	var errLines []string
 
@@ -84,5 +91,5 @@ func (d YtDlp) Download(url, outputDir string, progress func(pct float64)) (titl
 		return "", 0, fmt.Errorf("%s", ParseError(errOutput))
 	}
 
-	return ParseTitle(strings.Join(allLines, "\n")), lastSize, nil
+	return ParseTitle(strings.Join(allLines, "\n")), totalSize, nil
 }

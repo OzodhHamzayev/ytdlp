@@ -13,7 +13,7 @@ import (
 
 const (
 	NumWorkers = 5
-	OutputDir  = "./downloads"
+	OutputDir  = "/home/ho/Desktop/ytdlp/urfy-dl/downloads"
 )
 
 func worker(id int, jobs <-chan queue.Job, results chan<- queue.Result, dl ytdlp.Downloader, wg *sync.WaitGroup) {
@@ -66,10 +66,10 @@ func main() {
 	}
 
 	urls := []string{
-		"https://www.youtube.com/watch?v=446E-r0rXHI",
+		"https://www.youtube.com/watch?v=69E2srnCY1A",
 	}
 
-	jobs := make([]queue.Job, len(urls))
+	jobs := []queue.Job{}
 
 	for _, u := range urls {
 		jobs = append(jobs, queue.Job{URL: u, OutputDir: OutputDir})
@@ -77,7 +77,7 @@ func main() {
 
 	fmt.Printf("UrfyDL v1.0 -- %d workers, %d videos\n\n", NumWorkers, len(jobs))
 
-	jobCh := make(chan queue.Job, len(jobs))
+	jobCh := make(chan queue.Job, 0)
 	resultCh := make(chan queue.Result, len(jobs))
 	dl := ytdlp.New()
 	var wg sync.WaitGroup
